@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { apiUrl } from '../config/api';
 
 const EstimateDetailsView = ({ onAddNewClick, onEditClick, refreshTrigger }) => {
   const [estimates, setEstimates] = useState([]);
@@ -6,9 +7,7 @@ const EstimateDetailsView = ({ onAddNewClick, onEditClick, refreshTrigger }) => 
 
   useEffect(() => {
     // Sahi Tarika: URL ko template literal me environment variable ke sath set kiya
-    const baseUrl = import.meta.env.VITE_API_BASE_URL || 'https://ass-1-saa5.onrender.com';
-    
-    fetch(`${baseUrl}/api/estimates/all`)
+    fetch(apiUrl('/api/estimates/all'))
       .then(res => res.json())
       .then(result => { 
         if (result.success) setEstimates(result.data); 

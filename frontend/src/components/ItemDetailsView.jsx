@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { apiUrl } from '../config/api';
 
 const ItemDetailsView = ({ onAddNewClick }) => {
   const [items, setItems] = useState([]);
@@ -7,7 +8,7 @@ const ItemDetailsView = ({ onAddNewClick }) => {
   const fetchItems = async () => {
     try {
       // Localhost ko hata kar Render ki live backend link laga di hai
-      const res = await fetch(' https://ass-1-saa5.onrender.com/api/items/all');
+      const res = await fetch(apiUrl('/api/items/all'));
       const result = await res.json();
       if (result.success) {
         setItems(result.data);

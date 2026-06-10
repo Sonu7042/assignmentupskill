@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BACKEND_URL } from '../config/api';
 
 const CustomerForm = ({ refreshDashboard, editCustomerData, onCancelEdit }) => {
   const [activeTab, setActiveTab] = useState('other');
@@ -65,7 +66,7 @@ const CustomerForm = ({ refreshDashboard, editCustomerData, onCancelEdit }) => {
     const isEditing = !!editCustomerData;
     
     // सही तरीका: Environment Variable का उपयोग करके यूआरएल बनाना
-    const baseUrl = import.meta.env.VITE_API_BASE_URL || 'https://ass-1-saa5.onrender.com';
+    const baseUrl = BACKEND_URL;
     
     const url = isEditing
       ? `${baseUrl}/api/customers/${editCustomerData._id}`

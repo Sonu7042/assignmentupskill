@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 
 const EstimateInvoiceForm = ({ refreshDashboard, editData, onCancelEdit }) => {
   const [activeTab, setActiveTab] = useState('items');
@@ -92,11 +93,8 @@ const handleSubmit = async (e) => {
     try {
       const finalPayload = { ...formData, items };
       
-      // FIXED: Aapki exact Render link ko default fallback banaya
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'https://ass-1-saa5.onrender.com';
-      
       // FIXED: Endpoint ke aakhiri me '/add' jod diya hai jo aapke backend route se match karta hai
-      const response = await fetch(`${baseUrl}/api/estimates/add`, {
+      const response = await fetch(apiUrl('/api/estimates/add'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(finalPayload)

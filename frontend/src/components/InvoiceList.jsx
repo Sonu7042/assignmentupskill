@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import PDFTemplate from './PDFTemplate'; // Make sure the path to PDFTemplate is correct
+import { apiUrl } from '../config/api';
 
 const InvoiceList = ({ onAddNewClick, onEditClick, refreshTrigger }) => {
   const [invoices, setInvoices] = useState([]);
@@ -8,7 +9,7 @@ const InvoiceList = ({ onAddNewClick, onEditClick, refreshTrigger }) => {
 
   useEffect(() => {
     // Localhost backend API endpoint
-    fetch(' https://ass-1-saa5.onrender.com/api/invoices/all')
+    fetch(apiUrl('/api/invoices/all'))
       .then(res => res.json())
       .then(resData => { if (resData.success) setInvoices(resData.data); })
       .catch(err => console.error(err))

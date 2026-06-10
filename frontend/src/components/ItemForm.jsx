@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import ItemDetailsView from './ItemDetailsView';
+import { apiUrl } from '../config/api';
 
 const ItemForm = ({ onItemSaved }) => {
   const [refreshKey, setRefreshKey] = useState(0);
@@ -58,7 +59,7 @@ const ItemForm = ({ onItemSaved }) => {
 
     try {
       // Yahan localhost link ko badal kar live backend submit route set kiya hai
-      const response = await fetch(' https://ass-1-saa5.onrender.com/api/items/add', {
+      const response = await fetch(apiUrl('/api/items/add'), {
         method: 'POST',
         body: dataToSend
       });

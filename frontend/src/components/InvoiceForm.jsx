@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { PDFDownloadLink, PDFViewer } from '@react-pdf/renderer';
 import PDFTemplate from './PDFTemplate'; // Ensure right path for PDFTemplate file
+import { apiUrl } from '../config/api';
 
 const InvoiceForm = ({ onInvoiceSaved, onCancel, editData }) => {
   const [customers, setCustomers] = useState([]);
@@ -27,7 +28,7 @@ const InvoiceForm = ({ onInvoiceSaved, onCancel, editData }) => {
   const [showPDFSection, setShowPDFSection] = useState(false);
 
   useEffect(() => {
-    fetch(' https://ass-1-saa5.onrender.com/api/customers/all')
+    fetch(apiUrl('/api/customers/all'))
       .then(res => res.json())
       .then(data => setCustomers(data))
       .catch(err => console.error(err));
@@ -64,9 +65,9 @@ const InvoiceForm = ({ onInvoiceSaved, onCancel, editData }) => {
 
     const payload = { ...meta, items: tableItems, subTotal, total: totalAmount };
     
-    const url = editData 
-      ? ` https://ass-1-saa5.onrender.com/api/invoices/${editData._id}`
-      : ' https://ass-1-saa5.onrender.com/api/invoices/add';
+    const url = editData
+      ? apiUrl(`/api/invoices/${editData._id}`)
+      : apiUrl('/api/invoices/add');
     const method = editData ? 'PUT' : 'POST';
 
     try {

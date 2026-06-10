@@ -14,7 +14,7 @@ connectDB();
 const allowedOrigins = [
   'http://localhost:5173', 
   'http://localhost:3000',
-  'https://your-vercel-project-name.vercel.app' // 👈 Apne actual Vercel domain ko yahan copy-paste karein
+  'https://assignmentupskill.vercel.app'
 ];
 
 

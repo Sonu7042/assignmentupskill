@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { apiUrl } from '../config/api';
 
 const CustomerList = ({ onAddNewCustomerClick, onEditCustomerClick, refreshTrigger }) => {
   const [customers, setCustomers] = useState([]);
@@ -9,8 +10,7 @@ const CustomerList = ({ onAddNewCustomerClick, onEditCustomerClick, refreshTrigg
     setLoading(true); // Fetch shuru hone par loading true karein
     
     // Sahi URL jisme /all juda hua hai
-    const baseUrl = import.meta.env.VITE_API_BASE_URL || 'https://ass-1-saa5.onrender.com';
-    const res = await fetch(`${baseUrl}/api/customers/all`); // 👈 Yahan /all lagaya hai
+    const res = await fetch(apiUrl('/api/customers/all')); // 👈 Yahan /all lagaya hai
 
     const data = await res.json();
     
